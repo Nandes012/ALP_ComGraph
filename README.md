@@ -2,8 +2,6 @@
 
 
 
-> \*\*Status: masih dalam pengembangan (belum final).\*\*
-
 
 
 Game \*endless runner\* 3D yang dibuat dengan Processing (Java Mode) untuk tugas kuliah. Pemain berlari menghindari rintangan sambil dikejar babi bernama Laury, dan harus mengetik kalimat dengan cepat di setiap gerbang.
@@ -84,11 +82,11 @@ Game \*endless runner\* 3D yang dibuat dengan Processing (Java Mode) untuk tugas
 
 |---|---|
 
-| `DikejarLaury.pde` | Variabel global, `setup()`, dan `draw()` |
+| `Game.pde` | Variabel global, `setup()`, dan `draw()` |
 
 | `GameLogic.pde` | Alur permainan |
 
-| `Player.pde`, `Pig.pde` | Gerakan dan gambar karakter |
+| `Players.pde`, `Pig.pde` | Gerakan dan gambar karakter |
 
 | `Obstacles.pde`, `Coins.pde`, `PowerUps.pde` | Rintangan, koin, dan power-up |
 
@@ -103,12 +101,4 @@ Game \*endless runner\* 3D yang dibuat dengan Processing (Java Mode) untuk tugas
 | `Sound.pde` | Efek suara |
 
 
-
-\## Rencana Selanjutnya
-
-\- \[ ] Versi p5.js
-
-\- \[ ] Bisa dimainkan di Android
-
-\- \[ ] Pengujian dan penyeimbangan tingkat kesulitan
 
