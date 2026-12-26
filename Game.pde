@@ -41,6 +41,7 @@ void setup() {
   rockShape = createShape(SPHERE, 1);
   rockShape.setStroke(false);
   rockShape.setTexture(rockTex);
+  loadSounds();
 
   String[] data = loadStrings(sketchPath("highscore.txt"));
   if (data != null && data.length > 0) highscore = int(data[0]);
@@ -57,6 +58,7 @@ void draw() {
   if (state == PLAY) updateRun(dt);
   else if (state == TYPING) updateTyping(dt);
   if (state == PLAY || state == TYPING) updateFollowers(dt);
+  checkSounds();
 
   msgTime -= dt;
   drawWorld();
