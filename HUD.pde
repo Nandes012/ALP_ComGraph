@@ -49,19 +49,7 @@ void drawHUD() {
     else if (msgTime > 0) label(msg, width / 2, 150, 30, color(20));
   }
   if (state == TYPING) drawTyping();
-
-  if (state == MENU) {
-    fill(0, 170);
-    rect(0, 0, width, height);
-    label("DIKEJAR LAURY", width / 2, 130, 64, color(255, 200, 40));
-    label("A/D atau geser: pindah jalur", width / 2, 215, 20, color(255));
-    label("W/Spasi: lompati batu dan kayu   S: meluncur di bawah palang", width / 2, 245, 20, color(255));
-    label("Tembok dan gerobak harus dihindari", width / 2, 275, 20, color(255));
-    label("Ketik kalimat di gerbang sebelum waktu habis", width / 2, 305, 20, color(255));
-    for (int i = 0; i < 4; i++) drawIcon(i, width / 2 - 90 + i * 60, 350, 44);
-    label("Highscore: " + highscore, width / 2, 397, 24, color(255, 230, 120));
-    button("MULAI", width / 2, 450);
-  }
+  if (state == MENU) drawMenu();
 
   if (state == OVER) {
     fill(0, 190);

@@ -1,6 +1,12 @@
 void keyPressed() {
   if (state == MENU) {
-    if (key == ENTER || key == RETURN) resetGame();
+    if (showHelp) {
+      if (key == ENTER || key == RETURN || key == ESC || key == BACKSPACE) showHelp = false;
+    } else {
+      if (keyCode == UP) menuIndex = (menuIndex + 2) % 3;
+      if (keyCode == DOWN) menuIndex = (menuIndex + 1) % 3;
+      if (key == ENTER || key == RETURN) chooseMenu(menuIndex);
+    }
   } else if (state == PLAY) {
     if (keyCode == LEFT || key == 'a' || key == 'A') act("left");
     if (keyCode == RIGHT || key == 'd' || key == 'D') act("right");
@@ -10,18 +16,29 @@ void keyPressed() {
     if (key != CODED) typeKey(key);
   } else if (millis() - overAt > 800) {
     if (key == 'r' || key == 'R') resetGame();
-    if (key == 'm' || key == 'M') state = MENU;
+    if (key == 'm' || key == 'M') openMenu();
   }
+  if (key == ESC) key = 0;   // supaya ESC tidak menutup game
 }
 
 void mousePressed() {
   pressX = mouseX;
   pressY = mouseY;
   swiping = state == PLAY;
-  if (state == MENU && over(width / 2, 450)) resetGame();
-  else if (state == OVER && millis() - overAt > 800) {
+  if (state == MENU) {
+    if (showHelp) {
+      if (over(width / 2, 530)) showHelp = false;
+    } else {
+      for (int i = 0; i < MENU_ITEMS.length; i++) {
+        if (over(MENU_X, menuY(i))) {
+          chooseMenu(i);
+          return;
+        }
+      }
+    }
+  } else if (state == OVER && millis() - overAt > 800) {
     if (over(width / 2, 430)) resetGame();
-    else if (over(width / 2, 495)) state = MENU;
+    else if (over(width / 2, 495)) openMenu();
   } else if (state == TYPING) {
     clickKeyboard();
   }
