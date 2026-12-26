@@ -1,10 +1,10 @@
-\# Dikejar Laury - Typing Run
+\# Dikejar Babi - Typing Run
 
 
 
 
 
-Game \*endless runner\* 3D yang dibuat dengan Processing (Java Mode) untuk tugas kuliah. Pemain berlari menghindari rintangan sambil dikejar babi bernama Laury, dan harus mengetik kalimat dengan cepat di setiap gerbang.
+Game \*endless runner\* 3D yang dibuat dengan Processing (Java Mode). Pemain berlari menghindari rintangan sambil dikejar babi, dan harus mengetik kalimat dengan cepat di setiap gerbang.
 
 
 
